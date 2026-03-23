@@ -1,6 +1,9 @@
 name: Run Tests
 
-on: [push]
+on:
+  push:
+    branches:
+      - main
 
 jobs:
   test:
@@ -23,7 +26,7 @@ jobs:
         continue-on-error: true
 
       - name: Upload coverage to Coveralls
-        if: always()
+        if: ${{ always() && hashFiles('coverage/lcov.info') != '' }}
         uses: coverallsapp/github-action@v2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
